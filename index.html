@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой каталог</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #10131b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 25px 18px;
+  background: #1b2230;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; }
+header p { color: #aab4c5; margin: 0; }
+main { padding: 20px; max-width: 1000px; margin: auto; }
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+.product {
+  background: #202a3a;
+  border-radius: 14px;
+  padding: 12px;
+}
+.product img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.product h3 { margin: 10px 0 5px; }
+.price { color: #9daeff; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Мой каталог</h1>
+  <p>Каталог товаров</p>
+</header>
+<main>
+  <h2>Все товары</h2>
+  <div id="products">
+    <p>Товары скоро появятся.</p>
+  </div>
+</main>
+</body>
+</html>
