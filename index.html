@@ -162,14 +162,86 @@ footer{
 
 <footer>MYCATALOG © 2026</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-function searchProducts(){
- const query=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".product").forEach(product=>{
-  product.style.display=
-   product.innerText.toLowerCase().includes(query)?"block":"none";
- });
+const SUPABASE_URL = "https://nxqbqyjwyegeowpvivye.supabase.co";
+
+const SUPABASE_KEY = "ВСТАВЬ_СЮДА_НОВЫЙ_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadProducts() {
+  const container = document.getElementById("products");
+
+  container.innerHTML = "<p>Загрузка товаров...</p>";
+
+  const { data, error } = await db
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.innerHTML = "<p>Ошибка загрузки товаров.</p>";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <h3>Пока нет товаров</h3>
+        <p>Скоро здесь появятся новинки.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product";
+
+    if (product.image_url) {
+      const img = document.createElement("img");
+      img.src = product.image_url;
+      img.alt = product.name;
+      card.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = Number(product.price).toFixed(2) + " zł";
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = product.description || "";
+
+    info.append(name, price, description);
+    card.appendChild(info);
+    container.appendChild(card);
+  });
 }
+
+function searchProducts() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".product").forEach(product => {
+    product.style.display =
+      product.innerText.toLowerCase().includes(query) ? "block" : "none";
+  });
+}
+
+loadProducts();
 </script>
 
 </body>
